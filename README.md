@@ -1,10 +1,36 @@
-# TLIGHT-SYSTEM
-### TLIGHT System Paper (JCP)
+# TLIGHT · Process anomaly detection
 
-This repository contains the following directories:
+TLIGHT compares three approaches to detecting anomalies in a traffic light controller. A one-class SVM, an Isolation Forest and a one-class neural network each learn from 41,580 observations across 36 features. Five test sets show how often each detector raises false alarms or misses anomalies.
 
-1. **Algorithms**: Contains source codes for the OCSVM, OCNN, and iForest algorithms
-2. **Dataset**: Contains zip files of the training dataset and the five different
-test sets.
-3. **TLIGHT_experiment**: Contains source code and structured text file for the
-TLIGHT experiment.
+[Paper](https://doi.org/10.3390/jcp2020012) · [Dataset](Dataset/) · [Methods](Algorithms/) · [Results CSV](docs/reference.csv)
+
+## Run locally
+
+With Python 3.12 and uv, run from the repository root. Both data archives are already included. The benchmark uses only the CSVs and runs offline after dependency installation.
+
+```sh
+uv sync --locked
+uv run --locked python check_dataset.py
+uv run --locked python -m unittest
+uv run --locked python benchmark.py
+```
+
+The benchmark writes per-set counts to `results/metrics.csv` and the chart to `results/error-rates.png`. Use `--output another-directory` to keep a separate run. For a data-only audit, `python check_dataset.py` uses the standard library.
+
+## Metrics and test sets
+
+**False alarm rate** is the fraction of normal rows flagged as anomalous. **Miss rate** is the fraction of anomalies classified as normal. The [reference CSV](docs/reference.csv) includes both denominators, raw error counts and the number of scores exactly at the threshold.
+
+| Set | Rows | Anomalies | Share | Distinct states |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 5,000 | 500 | 10% | 64 |
+| 2 | 7,000 | 700 | 10% | 40 |
+| 3 | 13,130 | 2,626 | 20% | 49 |
+| 4 | 15,000 | 4,500 | 30% | 99 |
+| 5 | 18,269 | 9,133 | 49.99% | 114 |
+
+The [experimental archive](TLIGHT_experiment/) provides historical context. It is independent of the Python benchmark. For a related visualization of decision margins, see [Decision Score Histogram](https://github.com/emmanuelaboah/Decision-Score-Histogram).
+
+## Publication
+
+Emmanuel Aboah Boateng and J. W. Bruce (2022). [Unsupervised Machine Learning Techniques for Detecting PLC Process Control Anomalies](https://doi.org/10.3390/jcp2020012). *Journal of Cybersecurity and Privacy*, 2(2), 220–244.

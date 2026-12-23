@@ -1,0 +1,19 @@
+[project]
+name = "tlight-experiments"
+version = "0.1.0"
+description = "Offline anomaly detection experiments on the TLIGHT dataset"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.10.8",
+    "numpy==2.4.2",
+    "scikit-learn==1.8.0",
+]
+
+[dependency-groups]
+dev = ["ruff==0.15.15"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
