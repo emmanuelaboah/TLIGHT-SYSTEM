@@ -1,0 +1,21 @@
+split,model,normal,anomalies,false_alarms,misses,ties
+1,One-class SVM,4500,500,549,303,0
+1,Isolation Forest,4500,500,228,284,62
+1,One-class network,4500,500,253,286,60
+1,Exact match,4500,500,0,0,0
+2,One-class SVM,6300,700,765,700,0
+2,Isolation Forest,6300,700,283,0,66
+2,One-class network,6300,700,309,700,78
+2,Exact match,6300,700,0,0,0
+3,One-class SVM,10504,2626,1340,2575,0
+3,Isolation Forest,10504,2626,511,1262,136
+3,One-class network,10504,2626,572,1401,124
+3,Exact match,10504,2626,0,0,0
+4,One-class SVM,10500,4500,1260,64,0
+4,Isolation Forest,10500,4500,512,1663,136
+4,One-class network,10500,4500,633,537,145
+4,Exact match,10500,4500,4,0,0
+5,One-class SVM,9136,9133,1029,3611,0
+5,Isolation Forest,9136,9133,468,3718,119
+5,One-class network,9136,9133,575,4315,115
+5,Exact match,9136,9133,3,1,0

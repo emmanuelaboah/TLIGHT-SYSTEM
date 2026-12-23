@@ -1,48 +1,29 @@
-# Utils for Algorithms
+"""Small export helpers retained for earlier TLIGHT scripts."""
 
-# Import relevant libraries
-import os
-import os
-
-import numpy as np
 import csv
-import matplotlib
+from itertools import zip_longest
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
 
 
 def save_plot(fig, path="plots", tight_layout=True, fig_extension="png", resolution=300):
-    """
-        Function for saving figures and plots
-        :arg
-            1. fig: label of the figure
-            2. path (optional): output path of the figure
-    """
-
-    fig_path = os.path.join(".", path, fig + "." + fig_extension)
-
-    print("Saving figure...", fig)
+    """Save the active pyplot figure using the historical file naming convention."""
+    directory = Path(path)
+    directory.mkdir(parents=True, exist_ok=True)
     if tight_layout:
         plt.tight_layout()
-    plt.savefig(fig_path, format=fig_extension, dpi=resolution)
-    print("figure can be found in: ", path)
+    plt.savefig(directory / f"{fig}.{fig_extension}", format=fig_extension, dpi=resolution)
 
 
-# Script for saving the output
-decision_scorePath = "./"
 def write_decisionScores2Csv(path, filename, positiveScores, negativeScores):
-    newfilePath = path + filename
-    print("Writing file to ", path + filename)
-    poslist = positiveScores.tolist()
-    neglist = negativeScores.tolist()
-
-    # rows = zip(poslist, neglist)
-    d = [poslist, neglist]
-    export_data = zip_longest(*d, fillvalue='')
-    with open(newfilePath, 'w') as myfile:
-        wr = csv.writer(myfile)
-        wr.writerow(("Training", "Testing"))
-        wr.writerows(export_data)
-    myfile.close()
-
-    return
-
-
+    """Export the training and test score vectors side by side."""
+    directory = Path(path)
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / filename).open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("Training", "Testing"))
+        writer.writerows(
+            zip_longest(np.ravel(positiveScores), np.ravel(negativeScores), fillvalue="")
+        )
