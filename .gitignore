@@ -8,3 +8,6 @@ OC-NN_Relu.csv
 .env
 .env.*
 !.env.example
+
+# Keep local OpenPLC build outputs out of the controller project.
+/TLIGHT_experiment/build/
