@@ -4,6 +4,14 @@ TLIGHT compares three approaches to detecting anomalies in a traffic light contr
 
 [Paper](https://doi.org/10.3390/jcp2020012) · [Dataset](Dataset/) · [Methods](Algorithms/) · [Results CSV](docs/reference.csv)
 
+![False alarm and miss rates across five TLIGHT test sets. The exact-match baseline makes seven false alarms and misses one anomaly.](images/error-rates.png)
+
+## Reading the comparison
+
+The chart shows a new offline evaluation using the [published study](https://doi.org/10.3390/jcp2020012) as a starting point. Sets 1 and 2 both contain 10% anomalies, yet Isolation Forest misses 284 of 500 anomalies in set 1 and none of 700 in set 2. Comparing the two error rates helps explain what overall accuracy hides.
+
+The exact-match baseline flags any state absent from training. Most normal test rows repeat known states. See the [evaluation methods](Algorithms/) for model settings and [state overlap](Dataset/) for the counts.
+
 ## Run locally
 
 With Python 3.12 and uv, run from the repository root. Both data archives are already included. The benchmark uses only the CSVs and runs offline after dependency installation.
@@ -29,7 +37,7 @@ The benchmark writes per-set counts to `results/metrics.csv` and the chart to `r
 | 4 | 15,000 | 4,500 | 30% | 99 |
 | 5 | 18,269 | 9,133 | 49.99% | 114 |
 
-The [experimental archive](TLIGHT_experiment/) provides historical context. It is independent of the Python benchmark. For a related visualization of decision margins, see [Decision Score Histogram](https://github.com/emmanuelaboah/Decision-Score-Histogram).
+The [controller project](TLIGHT_experiment/) provides historical context. It is independent of the Python benchmark. For a related visualization of decision margins, see [Decision Score Histogram](https://github.com/emmanuelaboah/Decision-Score-Histogram).
 
 ## Publication
 
