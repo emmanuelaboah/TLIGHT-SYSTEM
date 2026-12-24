@@ -12,6 +12,21 @@ The chart shows a new offline evaluation using the [published study](https://doi
 
 The exact-match baseline flags any state absent from training. Most normal test rows repeat known states. See the [evaluation methods](Algorithms/) for model settings and [state overlap](Dataset/) for the counts.
 
+## How much does a missed anomaly cost?
+
+Test set 4 illustrates why the error counts matter. Suppose a false alarm costs one unit and a miss costs *c* units. Compute the total as `false alarms + c × misses` on the same 15,000 rows.
+
+| Detector | False alarms | Misses | Cost at c = 1 | Cost at c = 2 |
+| --- | ---: | ---: | ---: | ---: |
+| One-class SVM | 1,260 | 64 | 1,324 | 1,388 |
+| Isolation Forest | 512 | 1,663 | 2,175 | 3,838 |
+| One-class network | 633 | 537 | 1,170 | 1,707 |
+| Exact match | 4 | 0 | 4 | 4 |
+
+Among the three learned detectors, the network has the lowest cost when both errors count equally. Doubling the cost of a miss favors the SVM. It raises 627 more false alarms than the network but misses 473 fewer anomalies.
+
+The exact-match baseline benefits from [repeated states](Dataset/). Only four normal rows in this split have a state absent from training. Both cost ratios are illustrative. For a deployment decision, choose costs using the application’s requirements and compare detectors on separate validation data.
+
 ## Run locally
 
 With Python 3.12 and uv, run from the repository root. Both data archives are already included. The benchmark uses only the CSVs and runs offline after dependency installation.
